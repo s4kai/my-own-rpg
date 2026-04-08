@@ -1,0 +1,8 @@
+### ESTADO ATUAL
+${gameState}
+
+### AÇÃO DO JOGADOR
+${playerAction}
+
+### TAREFA
+Determine a CD para esta ação considerando o estado atual da campanha de RPG
