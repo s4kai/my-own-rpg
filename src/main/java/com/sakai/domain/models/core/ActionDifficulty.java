@@ -6,4 +6,6 @@ import lombok.Data;
 public class ActionDifficulty {
     private int CD;
     private String attribute;
+    private String risk;
+    private String reason;
 }

@@ -10,4 +10,6 @@ import java.util.List;
 public class ChatRequest {
     private String model;
     private List<ChatMessage> messages;
+    private int n;
+    private Float temperature;
 }
