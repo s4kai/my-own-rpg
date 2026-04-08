@@ -3,6 +3,7 @@ package com.sakai.domain.events;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.sakai.domain.exception.InvalidEventException;
 import com.sakai.domain.models.core.GameState;
+import com.sakai.domain.models.core.TurnSummary;
 
 public abstract class EventHandler<T extends EventPayload> {
 
@@ -13,10 +14,10 @@ public abstract class EventHandler<T extends EventPayload> {
         this.clazz = clazz;
     }
 
-    public void handle(GameEvent event, GameState state){
+    public void handle(GameEvent event, GameState state, TurnSummary summary){
         var payload = parse(event);
         validate(payload, state);
-        apply(payload, state);
+        apply(payload, state, summary);
     }
 
     public T parse(GameEvent rawEvent){
@@ -25,5 +26,5 @@ public abstract class EventHandler<T extends EventPayload> {
 
     public abstract EventType getSupportedType();
     protected abstract void validate(T eventPayload, GameState state) throws InvalidEventException;
-    protected abstract void apply(T eventPayload, GameState state);
+    protected abstract void apply(T eventPayload, GameState state, TurnSummary summary);
 }

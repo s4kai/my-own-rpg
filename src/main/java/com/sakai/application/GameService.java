@@ -5,6 +5,7 @@ import com.sakai.application.ai.NarrativeService;
 import com.sakai.domain.events.GameEvent;
 import com.sakai.domain.models.core.ActionDifficulty;
 import com.sakai.domain.models.core.GameState;
+import com.sakai.domain.models.core.TurnSummary;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
@@ -29,14 +30,24 @@ public class GameService {
         boolean success = total >= difficulty.getCD();
 
         List<GameEvent> rawEvents = narrativeService.askForEvents(
-            currentState,
-            playerAction,
-            success,
-            total
+                currentState,
+                playerAction,
+                success,
+                total
         );
 
-        for (GameEvent event : rawEvents) {
-            eventProcessor.process(event, currentState);
+        executeTurn(rawEvents, currentState);
+    }
+
+    void executeTurn(List<GameEvent> events, GameState currentState ){
+        var turnSummary = new TurnSummary();
+
+        for (GameEvent event : events) {
+            eventProcessor.process(
+                    event,
+                    currentState,
+                    turnSummary
+            );
         }
 
         gameStateContainer.updateState(currentState);
