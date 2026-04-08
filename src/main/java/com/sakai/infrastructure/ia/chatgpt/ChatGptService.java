@@ -14,7 +14,6 @@ import java.util.List;
 public class ChatGptService implements ArtificialIntelligenceService {
     private final OpenAIClient openAIClient;
 
-
     @Override
     public String generateResponse(String prompt, String systemPrompt) {
 
@@ -24,15 +23,12 @@ public class ChatGptService implements ArtificialIntelligenceService {
         ChatRequest request = ChatRequest.builder()
                 .model("gpt-5-nano")
                 .messages(List.of(userPrompt, configPrompt))
+                .n(1)
                 .build();
 
-
         ChatResponse response = openAIClient.createChatCompletion(request);
+        ChatResponse.Choice choice = response.getChoices().get(0);
 
-        response.getChoices().forEach(c ->
-                System.out.println(c.getMessage().getContent())
-        );
-
-        return response.toString();
+        return choice.getMessage().getContent();
     }
 }
