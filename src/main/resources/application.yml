@@ -1,0 +1,3 @@
+ai:
+  chatgpt:
+    key: ${OPENAI_KEY}
